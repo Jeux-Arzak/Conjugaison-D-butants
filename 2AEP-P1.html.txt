@@ -1,0 +1,353 @@
+Voici un code HTML complet et autonome, **sans aucune image** ni indication superflue, intégrant **3 jeux distincts** basés sur le vocabulaire de la Période 1 (verbes *être, avoir, s'appeler, habiter* et prépositions *à, au, en*).
+
+Vous pouvez copier ce code dans un fichier `index.html` et l'ouvrir directement dans un navigateur.
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeux de Français - Période 1</title>
+<style>
+  :root {
+    --rose: #ec4899;
+    --violet: #8b5cf6;
+    --bleu: #3b82f6;
+    --vert: #22c55e;
+    --jaune: #facc15;
+    --fond: #f8fafc;
+  }
+  * { box-sizing: border-box; font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif; }
+  body { background: linear-gradient(135deg, #fce7f3, #e0e7ff); margin: 0; padding: 20px; color: #1e1b4b; min-height: 100vh; }
+  h1 { text-align: center; color: var(--violet); text-shadow: 2px 2px 0 #fff; font-size: 2.2rem; margin-bottom: 10px; }
+  
+  /* Navigation */
+  .nav { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
+  .nav button { padding: 12px 24px; font-size: 1.2rem; font-weight: bold; border: 3px solid transparent; border-radius: 15px; cursor: pointer; background: #fff; color: var(--violet); box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.2s; }
+  .nav button:hover { transform: translateY(-2px); }
+  .nav button.actif { background: var(--violet); color: #fff; border-color: #fff; }
+  
+  /* Conteneurs de jeu */
+  .jeu { display: none; max-width: 900px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 20px; box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2); }
+  .jeu.actif { display: block; }
+  h2 { text-align: center; color: var(--rose); margin-top: 0; }
+
+  /* Style global boutons actions */
+  .btn-action { display: block; margin: 20px auto; padding: 12px 30px; font-size: 1.2rem; font-weight: bold; border: none; border-radius: 12px; background: var(--vert); color: #fff; cursor: pointer; box-shadow: 0 4px 6px rgba(34, 197, 94, 0.4); }
+  .btn-action:hover { opacity: 0.9; }
+
+  /* --- JEU 1 : APPARIEMENT --- */
+  .appariement-zone { display: flex; justify-content: space-between; gap: 20px; }
+  .colonne { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .item { padding: 15px; background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 1.2rem; font-weight: bold; text-align: center; cursor: pointer; transition: 0.2s; user-select: none; }
+  .item:hover { background: #e2e8f0; }
+  .item.selectionne { background: var(--jaune); border-color: #ca8a04; transform: scale(1.02); }
+  .item.associe { background: #dcfce7; border-color: var(--vert); color: var(--vert); cursor: default; }
+
+  /* --- JEU 2 : MEMORY --- */
+  .memory-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+  .carte { height: 100px; background: var(--rose); border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; font-weight: bold; color: transparent; cursor: pointer; transition: transform 0.3s, background 0.3s; user-select: none; text-align: center; padding: 5px;}
+  .carte.retournee { background: #fff; border: 3px solid var(--rose); color: var(--rose); transform: rotateY(180deg); cursor: default; }
+  .carte.trouvee { background: #dcfce7; border: 3px solid var(--vert); color: var(--vert); transform: rotateY(180deg); cursor: default; }
+
+  /* --- JEU 3 : TROUS --- */
+  .phrase-trou { font-size: 1.3rem; margin-bottom: 20px; background: #f8fafc; padding: 15px; border-radius: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .phrase-trou select { font-size: 1.2rem; padding: 5px 10px; border-radius: 8px; border: 2px solid #cbd5e1; font-family: inherit; font-weight: bold; color: var(--violet); cursor: pointer; }
+  .phrase-trou select:focus { outline: none; border-color: var(--violet); }
+  .phrase-trou.correct select { border-color: var(--vert); background: #dcfce7; color: var(--vert); }
+  .phrase-trou.incorrect select { border-color: #ef4444; background: #fee2e2; color: #ef4444; }
+
+  /* Feedback */
+  .feedback { text-align: center; font-size: 1.5rem; font-weight: bold; height: 30px; margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<h1>🎮 Les Jeux de la Période 1</h1>
+
+<div class="nav">
+  <button id="btn-jeu1" class="actif" onclick="changerJeu(1)">Appariement</button>
+  <button id="btn-jeu2" onclick="changerJeu(2)">Memory</button>
+  <button id="btn-jeu3" onclick="changerJeu(3)">Texte à trous</button>
+</div>
+
+<!-- ================= JEU 1 : APPARIEMENT ================= -->
+<div id="jeu1" class="jeu actif">
+  <h2>Associe le pronom à la bonne forme du verbe</h2>
+  <p style="text-align:center; margin-bottom: 20px;">Clique sur un élément de gauche, puis sur son associé à droite.</p>
+  <div class="appariement-zone" id="appariement-zone">
+    <!-- Généré par JS -->
+  </div>
+  <div class="feedback" id="feedback1"></div>
+  <button class="btn-action" onclick="initAppariement()">Recommencer</button>
+</div>
+
+<!-- ================= JEU 2 : MEMORY ================= -->
+<div id="jeu2" class="jeu">
+  <h2>Trouve les paires (Verbe + Pronom = Forme conjuguée)</h2>
+  <div class="memory-grille" id="memory-grille">
+    <!-- Généré par JS -->
+  </div>
+  <div class="feedback" id="feedback2"></div>
+  <button class="btn-action" onclick="initMemory()">Recommencer</button>
+</div>
+
+<!-- ================= JEU 3 : TROUS ================= -->
+<div id="jeu3" class="jeu">
+  <h2>Complète la phrase avec la bonne préposition (à, au, en)</h2>
+  <div id="trous-zone">
+    <!-- Généré par JS -->
+  </div>
+  <div class="feedback" id="feedback3"></div>
+  <button class="btn-action" onclick="initTrous()">Recommencer</button>
+</div>
+
+<script>
+/* ================= LOGIQUE DE NAVIGATION ================= */
+function changerJeu(num) {
+  document.querySelectorAll('.jeu').forEach(j => j.classList.remove('actif'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('actif'));
+  document.getElementById('jeu' + num).classList.add('actif');
+  document.getElementById('btn-jeu' + num).classList.add('actif');
+  
+  if(num === 1) initAppariement();
+  if(num === 2) initMemory();
+  if(num === 3) initTrous();
+}
+
+/* ================= JEU 1 : APPARIEMENT ================= */
+let selectionGauche = null;
+let selectionDroite = null;
+let pairesTrouvees1 = 0;
+
+const donneesAppariement = [
+  { g: "Je", d: "m'appelle" },
+  { g: "Tu", d: "es" },
+  { g: "Elle", d: "habite" },
+  { g: "Nous", d: "sommes" },
+  { g: "Vous", d: "allez" },
+  { g: "Ils", d: "ont" }
+];
+
+function initAppariement() {
+  const zone = document.getElementById('appariement-zone');
+  zone.innerHTML = `<div class="colonne" id="col-g"></div><div class="colonne" id="col-d"></div>`;
+  const colG = document.getElementById('col-g');
+  const colD = document.getElementById('col-d');
+  
+  selectionGauche = null; selectionDroite = null; pairesTrouvees1 = 0;
+  document.getElementById('feedback1').textContent = "";
+
+  // Mélange
+  let gM = [...donneesAppariement].sort(() => Math.random() - 0.5);
+  let dM = [...donneesAppariement].sort(() => Math.random() - 0.5);
+
+  gM.forEach(item => {
+    let div = document.createElement('div');
+    div.className = 'item';
+    div.textContent = item.g;
+    div.dataset.val = item.g;
+    div.dataset.type = 'g';
+    div.onclick = () => clicAppariement(div);
+    colG.appendChild(div);
+  });
+
+  dM.forEach(item => {
+    let div = document.createElement('div');
+    div.className = 'item';
+    div.textContent = item.d;
+    div.dataset.val = item.d;
+    div.dataset.type = 'd';
+    div.onclick = () => clicAppariement(div);
+    colD.appendChild(div);
+  });
+}
+
+function clicAppariement(div) {
+  if (div.classList.contains('associe')) return;
+
+  if (div.dataset.type === 'g') {
+    if (selectionGauche) selectionGauche.classList.remove('selectionne');
+    selectionGauche = div;
+  } else {
+    if (selectionDroite) selectionDroite.classList.remove('selectionne');
+    selectionDroite = div;
+  }
+  div.classList.add('selectionne');
+
+  if (selectionGauche && selectionDroite) {
+    // Vérification
+    let valG = selectionGauche.dataset.val;
+    let valD = selectionDroite.dataset.val;
+    let estCorrect = donneesAppariement.find(x => x.g === valG && x.d === valD);
+
+    if (estCorrect) {
+      selectionGauche.classList.remove('selectionne');
+      selectionDroite.classList.remove('selectionne');
+      selectionGauche.classList.add('associe');
+      selectionDroite.classList.add('associe');
+      pairesTrouvees1++;
+      selectionGauche = null; selectionDroite = null;
+      if (pairesTrouvees1 === donneesAppariement.length) {
+        document.getElementById('feedback1').textContent = "🎉 Bravo, tout est associé !";
+        document.getElementById('feedback1').style.color = "var(--vert)";
+      }
+    } else {
+      // Erreur
+      document.getElementById('feedback1').textContent = "❌ Ce n'est pas la bonne paire.";
+      document.getElementById('feedback1').style.color = "#ef4444";
+      let sg = selectionGauche, sd = selectionDroite;
+      setTimeout(() => {
+        sg.classList.remove('selectionne');
+        sd.classList.remove('selectionne');
+      }, 800);
+      selectionGauche = null; selectionDroite = null;
+    }
+  }
+}
+
+/* ================= JEU 2 : MEMORY ================= */
+let cartesRetournees = [];
+let pairesTrouvees2 = 0;
+let verrouillage = false;
+
+const donneesMemory = [
+  "Je suis", "Tu es", 
+  "Il a", "Nous avons", 
+  "Vous habitez", "Ils habitent", 
+  "Je m'appelle", "Tu t'appelles"
+];
+
+function initMemory() {
+  const grille = document.getElementById('memory-grille');
+  grille.innerHTML = "";
+  cartesRetournees = [];
+  pairesTrouvees2 = 0;
+  verrouillage = false;
+  document.getElementById('feedback2').textContent = "";
+
+  // On duplique la liste pour faire des paires
+  let jeuCartes = [...donneesMemory, ...donneesMemory];
+  jeuCartes.sort(() => Math.random() - 0.5);
+
+  jeuCartes.forEach((texte, index) => {
+    let carte = document.createElement('div');
+    carte.className = 'carte';
+    carte.dataset.texte = texte;
+    carte.dataset.id = index;
+    carte.textContent = texte; // Le texte est là mais caché par le CSS (color: transparent)
+    carte.onclick = () => retournerCarte(carte);
+    grille.appendChild(carte);
+  });
+}
+
+function retournerCarte(carte) {
+  if (verrouillage || carte.classList.contains('retournee') || carte.classList.contains('trouvee')) return;
+
+  carte.classList.add('retournee');
+  cartesRetournees.push(carte);
+
+  if (cartesRetournees.length === 2) {
+    verrouillage = true;
+    let c1 = cartesRetournees[0];
+    let c2 = cartesRetournees[1];
+
+    if (c1.dataset.texte === c2.dataset.texte) {
+      // Paire trouvée
+      setTimeout(() => {
+        c1.classList.remove('retournee'); c1.classList.add('trouvee');
+        c2.classList.remove('retournee'); c2.classList.add('trouvee');
+        cartesRetournees = [];
+        verrouillage = false;
+        pairesTrouvees2++;
+        if (pairesTrouvees2 === donneesMemory.length) {
+          document.getElementById('feedback2').textContent = "🎉 Bravo, tu as trouvé toutes les paires !";
+          document.getElementById('feedback2').style.color = "var(--vert)";
+        }
+      }, 600);
+    } else {
+      // Erreur
+      setTimeout(() => {
+        c1.classList.remove('retournee');
+        c2.classList.remove('retournee');
+        cartesRetournees = [];
+        verrouillage = false;
+      }, 1000);
+    }
+  }
+}
+
+/* ================= JEU 3 : TROUS ================= */
+const donneesTrous = [
+  { p1: "Il habite", p2: "la campagne.", ans: "à", opts: ["à", "au", "en"] },
+  { p1: "Karima est", p2: "ville.", ans: "en", opts: ["à", "au", "en"] },
+  { p1: "Imane habite", p2: "village.", ans: "au", opts: ["à la", "au", "en"] },
+  { p1: "Je vais", p2: "marché.", ans: "au", opts: ["à", "au", "en"] },
+  { p1: "Lina va", p2: "l'école.", ans: "à", opts: ["à", "au", "en"] }
+];
+
+function initTrous() {
+  const zone = document.getElementById('trous-zone');
+  zone.innerHTML = "";
+  document.getElementById('feedback3').textContent = "";
+
+  donneesTrous.forEach((item, index) => {
+    let div = document.createElement('div');
+    div.className = 'phrase-trou';
+    div.id = 'trou-' + index;
+    
+    let html = `${item.p1} <select onchange="verifierTrou(${index}, this)"><option value="">...</option>`;
+    item.opts.forEach(opt => {
+      html += `<option value="${opt}">${opt}</option>`;
+    });
+    html += `</select> ${item.p2}`;
+    
+    div.innerHTML = html;
+    zone.appendChild(div);
+  });
+}
+
+function verifierTrou(index, select) {
+  const div = document.getElementById('trou-' + index);
+  const bonneReponse = donneesTrous[index].ans;
+  const valeur = select.value;
+
+  if (valeur === "") {
+    div.classList.remove('correct', 'incorrect');
+    return;
+  }
+
+  if (valeur === bonneReponse) {
+    div.classList.remove('incorrect');
+    div.classList.add('correct');
+  } else {
+    div.classList.remove('correct');
+    div.classList.add('incorrect');
+  }
+
+  // Vérifier si tout est bon pour afficher le feedback
+  let toutesCorrectes = true;
+  donneesTrous.forEach((item, i) => {
+    const selectActuel = document.querySelector(`#trou-${i} select`);
+    if (selectActuel.value !== item.ans) {
+      toutesCorrectes = false;
+    }
+  });
+
+  if (toutesCorrectes) {
+    document.getElementById('feedback3').textContent = "🎉 Bravo, toutes les phrases sont correctes !";
+    document.getElementById('feedback3').style.color = "var(--vert)";
+  } else {
+    document.getElementById('feedback3').textContent = "";
+  }
+}
+
+/* Initialisation au chargement */
+window.onload = () => {
+  initAppariement();
+};
+</script>
+</body>
+</html>
+```
